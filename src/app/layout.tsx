@@ -22,7 +22,7 @@ const monoFont = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-card-delta.vercel.app"),
+  metadataBase: new URL("https://mdsajidchowdhury.com"),
   title: "Md Sajid Chowdhury | Software Engineer & Lecturer",
   description:
     "Md Sajid Chowdhury is a Software Engineer and Lecturer focused on software development, backend systems, databases, APIs and practical engineering.",
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://portfolio-card-delta.vercel.app",
+    url: "https://mdsajidchowdhury.com",
     title: "Md Sajid Chowdhury | Software Engineer & Lecturer",
     description:
       "Md Sajid Chowdhury is a Software Engineer and Lecturer focused on software development, backend systems, databases, APIs and practical engineering.",

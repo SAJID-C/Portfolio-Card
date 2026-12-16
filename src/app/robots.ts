@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://portfolio-card-pfrz.vercel.app/sitemap.xml",
+    sitemap: "https://mdsajidchowdhury.com/sitemap.xml",
   };
 }
