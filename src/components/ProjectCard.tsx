@@ -29,7 +29,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             />
             {project.featured && (
               <span className="absolute top-3 left-3 px-2.5 py-1 rounded text-[11px] font-mono font-semibold uppercase tracking-wider bg-terracotta-500 text-white shadow-sm">
-                Flagship Project
+                {project.teamRole ? "Team Project" : "Flagship Project"}
               </span>
             )}
           </div>
@@ -62,7 +62,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
         <div className="flex flex-wrap gap-1.5 pt-4 border-t border-cream-200 dark:border-dark-700">
           {project.teamRole && (
             <span className="px-2.5 py-1 text-[11px] font-mono font-semibold rounded bg-terracotta-50 dark:bg-terracotta-900/30 text-terracotta-600 dark:text-terracotta-300 border border-terracotta-200 dark:border-terracotta-800">
-              Team Project &bull; {project.teamRole}
+              {project.teamRole}
             </span>
           )}
           {project.technologies.slice(0, 4).map((tech, idx) => (

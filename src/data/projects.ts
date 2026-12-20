@@ -70,6 +70,7 @@ export const projectsData: ProjectItem[] = [
     liveUrl: "https://freelance.bd/en",
     liveLabel: "Visit Freelance.bd",
     teamRole: "Team Member",
+    image: "/images/freelance-bd-preview.jpg",
     featured: true,
   },
   {

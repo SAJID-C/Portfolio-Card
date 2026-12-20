@@ -371,3 +371,6 @@ out/
 
 # Handoff (contains credentials)
 HANDOFF.md
+
+# Local deploy package
+/deploy-kit/
