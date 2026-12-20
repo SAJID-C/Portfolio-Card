@@ -3,7 +3,7 @@
 > **Software Engineer & Lecturer**  
 > BSc in Computer Science & Engineering | ICT Bangladesh  
 > *Building software. Teaching technology. Exploring AI-powered engineering.*  
-> **Live Site:** [https://portfolio-card-pfrz.vercel.app/](https://portfolio-card-pfrz.vercel.app/)
+> **Live Site:** [https://mdsajidchowdhury.com/](https://mdsajidchowdhury.com/)
 
 ---
 
@@ -28,7 +28,7 @@ A modern, responsive, and performance-optimized personal brand website for **Md 
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS & PostCSS
 - **Icons**: Lucide React
-- **Deployment Target**: Vercel
+- **Deployment Target**: Self-hosted Node.js server (Next.js standalone build)
 
 ---
 
@@ -95,19 +95,9 @@ npm run start
 
 ---
 
-## 🌐 Deploy to Vercel
+## 🌐 Deployment
 
-This repository is pre-configured for instant zero-configuration deployment to Vercel:
-
-1. Push your repository to GitHub:
-   ```powershell
-   git add .
-   git commit -m "feat: complete Next.js portfolio redesign"
-   git push origin master
-   ```
-2. In your Vercel Dashboard, import the `Portfolio-Card` repository.
-3. Click **Deploy**. Vercel will automatically build and deploy to:
-   **[https://portfolio-card-pfrz.vercel.app/](https://portfolio-card-pfrz.vercel.app/)**
+The live site runs at **[https://mdsajidchowdhury.com/](https://mdsajidchowdhury.com/)** as a self-hosted Next.js standalone build. Running `npm run build` writes the server bundle to `.next/standalone/`.
 
 ---
 
