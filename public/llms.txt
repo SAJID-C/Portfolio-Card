@@ -7,6 +7,7 @@
 - Name: Md Sajid Chowdhury (also written as Md. Sajid Chowdhury or Sajid Chowdhury)
 - Role: Software Engineer & Lecturer
 - Organization: ICT Bangladesh
+- Team member: Freelance.bd (listed at https://freelance.bd/en/about)
 - Location: Bangladesh
 - Education: BSc in Computer Science & Engineering
 - Focus: software development, backend systems, databases, REST APIs, and AI-assisted engineering
@@ -18,6 +19,7 @@
 ## Work
 
 - Software Engineer & Lecturer at ICT Bangladesh (current role). Works across software development and technical education: backend services, databases, practical software projects, course development, and programming instruction.
+- Team Member at Freelance.bd. Part of the team behind a platform for finding skilled professionals in Bangladesh. Freelance.bd is part of Citizen.bd.
 
 ## Skills
 
@@ -31,6 +33,7 @@
 ## Projects
 
 - NEXORA LMS: learning management system with a FastAPI + Next.js 14 stack, PostgreSQL, SQLAlchemy 2.0, JWT/Argon2 auth, multi-device session limits and dynamic video watermarking.
+- Freelance.bd (team project): platform where customers in Bangladesh find professionals by trade and location and contact them directly. Website: https://freelance.bd/en
 - Fellowly Todo Microservice: backend REST microservice built with C#, ASP.NET Core and Entity Framework.
 - Student Management System: C# desktop application with a relational database schema and full CRUD workflows.
 - CMS (Content Management System): content publishing engine with role-based workflows and REST endpoints.

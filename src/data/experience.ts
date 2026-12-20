@@ -7,6 +7,7 @@ export interface ExperienceItem {
   current: boolean;
   description: string;
   focusAreas: string[];
+  link?: { label: string; url: string };
 }
 
 export interface EducationItem {
@@ -36,6 +37,21 @@ export const experiencesData: ExperienceItem[] = [
       "API development",
       "Practical software projects",
     ],
+  },
+  {
+    id: "freelance-bd",
+    role: "Team Member",
+    organization: "Freelance.bd",
+    location: "Bangladesh",
+    period: "Current Team",
+    current: true,
+    description:
+      "Part of the team of engineers and developers behind Freelance.bd, a platform that helps people in Bangladesh find skilled professionals nearby and contact them directly. Freelance.bd is part of Citizen.bd.",
+    focusAreas: [],
+    link: {
+      label: "View the Freelance.bd team page",
+      url: "https://freelance.bd/en/about",
+    },
   },
 ];
 

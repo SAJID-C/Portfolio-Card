@@ -122,7 +122,7 @@ const jsonLd = {
       },
       jobTitle: profileData.role,
       description:
-        "Md Sajid Chowdhury is a Software Engineer and Lecturer in Bangladesh. He works on software development, backend systems, databases, REST APIs and AI-assisted engineering, and teaches practical software engineering at ICT Bangladesh.",
+        "Md Sajid Chowdhury is a Software Engineer and Lecturer in Bangladesh. He works on software development, backend systems, databases, REST APIs and AI-assisted engineering, and teaches practical software engineering at ICT Bangladesh. He is also a member of the Freelance.bd team.",
       email: `mailto:${profileData.socials.email}`,
       address: {
         "@type": "PostalAddress",
@@ -131,6 +131,16 @@ const jsonLd = {
       worksFor: {
         "@type": "Organization",
         name: "ICT Bangladesh",
+      },
+      memberOf: {
+        "@type": "Organization",
+        name: "Freelance.bd",
+        url: "https://freelance.bd/",
+      },
+      subjectOf: {
+        "@type": "AboutPage",
+        name: "About Freelance.bd",
+        url: "https://freelance.bd/en/about",
       },
       knowsAbout: [
         "Software Engineering",

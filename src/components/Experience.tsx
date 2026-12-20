@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Building2, MapPin, CheckCircle2 } from "lucide-react";
+import { Building2, MapPin, CheckCircle2, ExternalLink } from "lucide-react";
 import { experiencesData } from "@/data/experience";
 
 export function Experience() {
@@ -50,11 +50,12 @@ export function Experience() {
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base text-charcoal-700 dark:text-charcoal-300 leading-relaxed mb-6">
+              <p className="text-sm sm:text-base text-charcoal-700 dark:text-charcoal-300 leading-relaxed">
                 {item.description}
               </p>
 
-              <div>
+              {item.focusAreas.length > 0 && (
+              <div className="mt-6">
                 <h4 className="text-xs font-mono font-bold tracking-wider text-charcoal-500 uppercase mb-3">
                   Focus Areas &amp; Deliverables
                 </h4>
@@ -70,6 +71,19 @@ export function Experience() {
                   ))}
                 </div>
               </div>
+              )}
+
+              {item.link && (
+                <a
+                  href={item.link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-terracotta-600 dark:text-terracotta-400 hover:underline"
+                >
+                  <ExternalLink className="w-4 h-4" />
+                  {item.link.label}
+                </a>
+              )}
             </div>
           ))}
         </div>

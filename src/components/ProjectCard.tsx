@@ -60,6 +60,11 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
 
       <div className="p-6 pt-0 sm:p-7 sm:pt-0">
         <div className="flex flex-wrap gap-1.5 pt-4 border-t border-cream-200 dark:border-dark-700">
+          {project.teamRole && (
+            <span className="px-2.5 py-1 text-[11px] font-mono font-semibold rounded bg-terracotta-50 dark:bg-terracotta-900/30 text-terracotta-600 dark:text-terracotta-300 border border-terracotta-200 dark:border-terracotta-800">
+              Team Project &bull; {project.teamRole}
+            </span>
+          )}
           {project.technologies.slice(0, 4).map((tech, idx) => (
             <span
               key={idx}

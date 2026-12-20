@@ -5,10 +5,12 @@ export interface ProjectItem {
   technologies: string[];
   problemSolved: string;
   solution: string;
-  architecture: string;
+  architecture?: string;
   keyFeatures: string[];
   githubUrl?: string;
   liveUrl?: string;
+  liveLabel?: string;
+  teamRole?: string;
   image?: string;
   featured?: boolean;
 }
@@ -45,6 +47,29 @@ export const projectsData: ProjectItem[] = [
     githubUrl: "https://github.com/SAJID-C",
     liveUrl: "https://github.com/SAJID-C",
     image: "/images/nexora-preview.jpg",
+    featured: true,
+  },
+  {
+    id: "freelance-bd",
+    title: "Freelance.bd",
+    shortDescription:
+      "A platform for finding skilled professionals across Bangladesh, from plumbers to programmers. Built by a team that includes Md Sajid Chowdhury.",
+    technologies: [],
+    problemSolved:
+      "It is hard for people in Bangladesh to find a good electrician, tutor or designer nearby, and skilled professionals often have to rely on a middleman to find work.",
+    solution:
+      "Professionals publish a profile with their services, prices and work area. Customers search by trade and location, contact them directly and agree the price between themselves.",
+    keyFeatures: [
+      "Search by trade, division, district, upazila and distance",
+      "Direct messages and requests between customers and professionals",
+      "Job posts that nearby professionals can see",
+      "Customer reviews after each job",
+      "Optional identity checks through Citizen",
+      "Available in Bangla and English",
+    ],
+    liveUrl: "https://freelance.bd/en",
+    liveLabel: "Visit Freelance.bd",
+    teamRole: "Team Member",
     featured: true,
   },
   {

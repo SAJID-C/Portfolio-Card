@@ -46,7 +46,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         <div>
           <div className="flex flex-wrap items-center gap-2 mb-2">
             <span className="text-xs font-mono font-semibold px-3 py-1 rounded bg-terracotta-50 dark:bg-terracotta-900/30 text-terracotta-600 dark:text-terracotta-300 border border-terracotta-200 dark:border-terracotta-800">
-              Architectural Specification
+              {project.teamRole ? `Team Project • ${project.teamRole}` : "Architectural Specification"}
             </span>
           </div>
           <h2 className="font-serif text-3xl sm:text-4xl font-medium text-charcoal-900 dark:text-cream-50 tracking-tight">
@@ -93,6 +93,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         {/* System Architecture */}
+        {project.architecture && (
         <div className="space-y-2">
           <h4 className="text-xs font-mono font-bold tracking-wider text-charcoal-500 uppercase flex items-center gap-2">
             <Layers className="w-4 h-4 text-terracotta-500" />
@@ -102,6 +103,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.architecture}
           </p>
         </div>
+        )}
 
         {/* Key Features */}
         <div className="space-y-3">
@@ -122,6 +124,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         {/* Tech Stack Badges */}
+        {project.technologies.length > 0 && (
         <div className="space-y-2 pt-2 border-t border-cream-200 dark:border-dark-700">
           <h4 className="text-xs font-mono font-bold tracking-wider text-charcoal-500 uppercase">
             Tech Stack
@@ -137,6 +140,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             ))}
           </div>
         </div>
+        )}
 
         {/* Action Links */}
         <div className="flex items-center gap-3 pt-4 border-t border-cream-200 dark:border-dark-700">
@@ -159,7 +163,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-semibold rounded-lg bg-cream-200 hover:bg-cream-300 dark:bg-dark-800 dark:hover:bg-dark-700 text-charcoal-900 dark:text-cream-100 border border-cream-300 dark:border-dark-700 transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              <span>Live Demonstration</span>
+              <span>{project.liveLabel ?? "Live Demonstration"}</span>
             </a>
           )}
         </div>
