@@ -1,0 +1,46 @@
+# Md Sajid Chowdhury
+
+> Md Sajid Chowdhury is a Software Engineer and Lecturer based in Bangladesh. He builds backend systems, REST APIs and databases, and teaches practical software engineering at ICT Bangladesh.
+
+## Profile
+
+- Name: Md Sajid Chowdhury (also written as Md. Sajid Chowdhury or Sajid Chowdhury)
+- Role: Software Engineer & Lecturer
+- Organization: ICT Bangladesh
+- Location: Bangladesh
+- Education: BSc in Computer Science & Engineering
+- Focus: software development, backend systems, databases, REST APIs, and AI-assisted engineering
+- Website: https://mdsajidchowdhury.com/
+- Email: mdsajidchowdhury99@gmail.com
+- GitHub: https://github.com/SAJID-C
+- LinkedIn: https://www.linkedin.com/in/md-sajid-chowdhury-b91790340/
+
+## Work
+
+- Software Engineer & Lecturer at ICT Bangladesh (current role). Works across software development and technical education: backend services, databases, practical software projects, course development, and programming instruction.
+
+## Skills
+
+- Languages: C#, Python, C++
+- Backend: ASP.NET Core, ASP.NET MVC, FastAPI, REST APIs
+- Databases: PostgreSQL, SQL Server, MySQL
+- Web: HTML, CSS, Bootstrap, JavaScript
+- Engineering: OOP, Software Engineering, API Development, Database Design
+- Tools: Git, GitHub, Swagger, Postman, Visual Studio, PyCharm, VS Code
+
+## Projects
+
+- NEXORA LMS: learning management system with a FastAPI + Next.js 14 stack, PostgreSQL, SQLAlchemy 2.0, JWT/Argon2 auth, multi-device session limits and dynamic video watermarking.
+- Fellowly Todo Microservice: backend REST microservice built with C#, ASP.NET Core and Entity Framework.
+- Student Management System: C# desktop application with a relational database schema and full CRUD workflows.
+- CMS (Content Management System): content publishing engine with role-based workflows and REST endpoints.
+
+## Teaching
+
+- Topic areas: Programming, Software Engineering, Database Management, API Development, Web Development, AI-Assisted Development, Problem Solving.
+- Featured course: Professional AI Software Engineering (software engineering fundamentals, backend API architecture and databases, AI-assisted development, deployment practices).
+
+## Pages
+
+- [Home](https://mdsajidchowdhury.com/): full portfolio with about, experience, education, skills, projects, teaching, AI engineering, and contact.
+- [Sitemap](https://mdsajidchowdhury.com/sitemap.xml)
