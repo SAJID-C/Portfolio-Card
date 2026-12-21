@@ -1,12 +1,21 @@
 "use client";
 
-import React from "react";
-import Image from "next/image";
+import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Play, Github, Linkedin, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Play, Github, Linkedin, Mail, MapPin, Volume2, VolumeX } from "lucide-react";
 import { profileData } from "@/data/profile";
 
 export function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [muted, setMuted] = useState(true);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+  };
+
   return (
     <section id="home" className="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
       
@@ -90,21 +99,36 @@ export function Hero() {
 
           </div>
 
-          {/* Right Column: Clean Editorial Portrait Card (Matching reference photo styling) */}
+          {/* Right Column: Editorial Portrait Video Card */}
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-sm sm:max-w-md">
-              <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-cream-200 dark:bg-dark-800 border border-cream-300 dark:border-dark-700 shadow-warm">
-                <Image
-                  src={profileData.avatar}
-                  alt="Md Sajid Chowdhury, Software Engineer and Lecturer at ICT Bangladesh"
-                  fill
-                  priority
-                  sizes="(max-width: 768px) 100vw, 420px"
-                  className="object-cover object-top hover:scale-102 transition-transform duration-500"
+            <div className="relative w-full max-w-md lg:max-w-lg">
+              <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-cream-200 dark:bg-dark-800 border border-cream-300 dark:border-dark-700 shadow-warm">
+                <video
+                  ref={videoRef}
+                  src="/video/software-engineer.mp4"
+                  poster={profileData.avatar}
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-label="Md Sajid Chowdhury, Software Engineer and Lecturer at ICT Bangladesh"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
 
+                {/* Sound Toggle */}
+                <button
+                  type="button"
+                  onClick={toggleSound}
+                  aria-label={muted ? "Turn sound on" : "Turn sound off"}
+                  title={muted ? "Turn sound on" : "Turn sound off"}
+                  className="absolute top-3 right-3 p-2 rounded-full bg-charcoal-950/55 hover:bg-charcoal-950/80 text-white backdrop-blur-sm transition-colors"
+                >
+                  {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+                </button>
+
                 {/* Subtle Bottom Card Overlay */}
-                <div className="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-charcoal-950/80 via-charcoal-950/40 to-transparent text-white">
+                <div className="absolute bottom-0 inset-x-0 p-5 bg-gradient-to-t from-charcoal-950/80 via-charcoal-950/40 to-transparent text-white pointer-events-none">
                   <div className="font-serif text-lg font-bold">{profileData.name}</div>
                   <div className="text-xs text-cream-200 font-mono mt-0.5">
                     Software Engineer &amp; Lecturer &bull; ICT Bangladesh
