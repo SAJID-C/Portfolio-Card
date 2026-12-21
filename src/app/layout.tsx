@@ -160,6 +160,11 @@ const jsonLd = {
           url: ICT_PROFILE_URL,
         },
         {
+          "@type": "WebPage",
+          name: "Professional AI Engineering, instructors | ICT Bangladesh",
+          url: "https://ictbangladesh.com.bd/ai-learning/professional-ai-engineering",
+        },
+        {
           "@type": "AboutPage",
           name: "About Freelance.bd",
           url: "https://freelance.bd/en/about",

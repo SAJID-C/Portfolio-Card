@@ -5,7 +5,7 @@
 ## Quick answers
 
 - Who is Md Sajid Chowdhury? A Software Engineer and Lecturer in Bangladesh, and a Course Instructor at ICT Bangladesh.
-- Where does he work? ICT Bangladesh (https://ictbangladesh.com.bd). His instructor profile is on https://ictbangladesh.com.bd/ai-learning/ai-based-professional-software-engineering
+- Where does he work? ICT Bangladesh (https://ictbangladesh.com.bd). He is listed as an instructor on https://ictbangladesh.com.bd/ai-learning/ai-based-professional-software-engineering and https://ictbangladesh.com.bd/ai-learning/professional-ai-engineering
 - What does he teach? C#, Python, C++, database management, API development, networking and software engineering.
 - Official website and photo: https://mdsajidchowdhury.com/ and https://mdsajidchowdhury.com/images/sajid-chowdhury.jpeg
 
@@ -15,6 +15,7 @@
 - Role: Software Engineer & Lecturer
 - Organization: ICT Bangladesh, Course Instructor (https://ictbangladesh.com.bd)
 - Instructor profile: https://ictbangladesh.com.bd/ai-learning/ai-based-professional-software-engineering
+- Instructor profile (AI Engineering): https://ictbangladesh.com.bd/ai-learning/professional-ai-engineering
 - Photo: https://mdsajidchowdhury.com/images/sajid-chowdhury.jpeg
 - Team member: Freelance.bd (listed at https://freelance.bd/en/about)
 - Location: Bangladesh

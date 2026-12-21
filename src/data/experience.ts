@@ -9,14 +9,15 @@ export interface ExperienceItem {
   focusAreas: string[];
   link?: { label: string; url: string };
   image?: { src: string; alt: string };
-  proof?: {
+  proofs?: {
     site: string;
     label: string;
+    title?: string;
     url: string;
     captured: string;
     thumb: { src: string; width: number; height: number; alt: string };
     full: { src: string; width: number; height: number; alt: string };
-  };
+  }[];
 }
 
 export interface EducationItem {
@@ -50,9 +51,11 @@ export const experiencesData: ExperienceItem[] = [
       "API development",
       "Practical software projects",
     ],
-    proof: {
+    proofs: [
+      {
       site: "ICT Bangladesh",
       label: "Listed as an instructor on ICT Bangladesh",
+      title: "AI Based Professional Software Engineering",
       url: "https://ictbangladesh.com.bd/ai-learning/ai-based-professional-software-engineering",
       captured: "21 December 2026",
       thumb: {
@@ -67,7 +70,27 @@ export const experiencesData: ExperienceItem[] = [
         height: 7356,
         alt: "Full ICT Bangladesh course page for AI Based Professional Software Engineering, listing Md Sajid Chowdhury as an instructor",
       },
-    },
+      },
+      {
+        site: "ICT Bangladesh",
+        label: "Listed as an instructor on ICT Bangladesh",
+        title: "Professional AI Engineering",
+        url: "https://ictbangladesh.com.bd/ai-learning/professional-ai-engineering",
+        captured: "21 December 2026",
+        thumb: {
+          src: "/images/ict-ai-engineering-card.jpg",
+          width: 910,
+          height: 431,
+          alt: "Md Sajid Chowdhury's instructor card on the ICT Bangladesh Professional AI Engineering course page",
+        },
+        full: {
+          src: "/images/ict-ai-engineering-full.jpg",
+          width: 1280,
+          height: 6949,
+          alt: "Full ICT Bangladesh course page for Professional AI Engineering, listing Md Sajid Chowdhury as an instructor",
+        },
+      },
+    ],
     link: {
       label: "View instructor profile on ICT Bangladesh",
       url: "https://ictbangladesh.com.bd/ai-learning/ai-based-professional-software-engineering",
@@ -87,7 +110,7 @@ export const experiencesData: ExperienceItem[] = [
     description:
       "Part of the team of engineers and developers behind Freelance.bd, a platform that helps people in Bangladesh find skilled professionals nearby and contact them directly. Freelance.bd is part of Citizen.bd.",
     focusAreas: [],
-    proof: {
+    proofs: [{
       site: "Freelance.bd",
       label: "Listed in the Freelance.bd team",
       url: "https://freelance.bd/en/about",
@@ -104,7 +127,7 @@ export const experiencesData: ExperienceItem[] = [
         height: 3643,
         alt: "Full Freelance.bd About page, listing Md Sajid Chowdhury in the Our team section",
       },
-    },
+    }],
     link: {
       label: "View the Freelance.bd team page",
       url: "https://freelance.bd/en/about",

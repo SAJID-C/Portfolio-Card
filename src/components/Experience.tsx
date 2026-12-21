@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Building2, MapPin, CheckCircle2, ExternalLink, X, Maximize2 } from "lucide-react";
 import { experiencesData, ExperienceItem } from "@/data/experience";
 
-type Proof = NonNullable<ExperienceItem["proof"]>;
+type Proof = NonNullable<ExperienceItem["proofs"]>[number];
 
 export function Experience() {
   const [openProof, setOpenProof] = useState<Proof | null>(null);
@@ -90,8 +90,17 @@ export function Experience() {
               </div>
               )}
 
-              {item.proof && (
-                <ProofPreview proof={item.proof} onOpen={() => setOpenProof(item.proof!)} />
+              {item.proofs && item.proofs.length > 0 && (
+                <div className="mt-6">
+                  <h4 className="text-xs font-mono font-bold tracking-wider text-charcoal-500 uppercase mb-3">
+                    {item.proofs[0].label}
+                  </h4>
+                  <div className={item.proofs.length > 1 ? "grid grid-cols-1 gap-5 sm:grid-cols-2" : ""}>
+                    {item.proofs.map((p) => (
+                      <ProofPreview key={p.url} proof={p} onOpen={() => setOpenProof(p)} />
+                    ))}
+                  </div>
+                </div>
               )}
 
               {item.link && (
@@ -133,14 +142,14 @@ function BrowserBar({ url }: { url: string }) {
 function ProofPreview({ proof, onOpen }: { proof: Proof; onOpen: () => void }) {
   const portrait = proof.thumb.height > proof.thumb.width;
   return (
-    <div className="mt-6">
-      <h4 className="text-xs font-mono font-bold tracking-wider text-charcoal-500 uppercase mb-3">
-        {proof.label}
-      </h4>
+    <div className="min-w-0">
+      {proof.title && (
+        <p className="mb-2 text-sm font-semibold text-charcoal-800 dark:text-cream-100">{proof.title}</p>
+      )}
       <button
         type="button"
         onClick={onOpen}
-        aria-label={`Open the full ${proof.site} page screenshot: ${proof.label}`}
+        aria-label={`Open the full ${proof.site} page screenshot: ${proof.title ?? proof.label}`}
         className={`group block w-full ${portrait ? "max-w-[260px]" : "max-w-xl"} text-left rounded-xl overflow-hidden border border-cream-300 dark:border-dark-700 bg-white dark:bg-dark-900 shadow-soft hover:border-terracotta-400 hover:shadow-warm transition-all`}
       >
         <BrowserBar url={proof.url} />
@@ -196,7 +205,7 @@ function ProofLightbox({ proof, onClose }: { proof: Proof | null; onClose: () =>
       >
         <div className="flex flex-wrap items-center gap-3 justify-between px-4 sm:px-5 py-3 border-b border-cream-300 dark:border-dark-700">
           <div className="min-w-0">
-            <p className="font-serif text-lg font-medium text-charcoal-900 dark:text-cream-50">{proof.label}</p>
+            <p className="font-serif text-lg font-medium text-charcoal-900 dark:text-cream-50">{proof.title ?? proof.label}</p>
             <p className="text-[11px] font-mono text-charcoal-500 dark:text-charcoal-400">
               Screenshot of the live page, captured {proof.captured}
             </p>
