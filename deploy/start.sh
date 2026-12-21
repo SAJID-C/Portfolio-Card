@@ -1,5 +1,5 @@
 #!/bin/bash
-# Start (or restart) the portfolio Next.js app on port 3001.
+# Start (or restart) the portfolio Next.js app on 127.0.0.1:3001 (only the Apache proxy can reach it).
 # Called by the cron watchdog and by manual deploys.
 APP_DIR="/home/mdsajidc/portfolio"
 NODE="/opt/alt/alt-nodejs20/root/usr/bin/node"
@@ -26,7 +26,7 @@ if [ -f app.pid ]; then
   rm -f app.pid
 fi
 
-PORT=$PORT nohup "$NODE" app.js >> "$APP_DIR/app.log" 2>&1 &
+HOSTNAME=127.0.0.1 PORT=$PORT nohup "$NODE" app.js >> "$APP_DIR/app.log" 2>&1 &
 new_pid=$!
 echo "$new_pid" > "$APP_DIR/app.pid"
 echo "PID=$new_pid"

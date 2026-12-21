@@ -10,6 +10,7 @@ export function Contact() {
     email: "",
     subject: "",
     message: "",
+    website: "", // hidden trap field: people never fill it, bots often do
   });
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
@@ -45,7 +46,7 @@ export function Contact() {
       }
 
       setStatus("success");
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData({ name: "", email: "", subject: "", message: "", website: "" });
     } catch (err: unknown) {
       setStatus("error");
       const msg = err instanceof Error ? err.message : "Something went wrong.";
@@ -150,7 +151,13 @@ export function Contact() {
           <div className="lg:col-span-7">
             <div className="rounded-2xl p-6 sm:p-8 bg-white dark:bg-dark-850 border border-cream-300 dark:border-dark-700 shadow-soft">
               <form onSubmit={handleSubmit} className="space-y-4">
-                
+                <div aria-hidden="true" className="absolute -left-[9999px] w-px h-px overflow-hidden">
+                  <label>
+                    Leave this field empty
+                    <input type="text" name="website" tabIndex={-1} autoComplete="off" value={formData.website} onChange={handleChange} />
+                  </label>
+                </div>
+
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-mono font-medium text-charcoal-700 dark:text-cream-200 mb-1.5">
@@ -159,6 +166,7 @@ export function Contact() {
                     <input
                       type="text"
                       name="name"
+                      maxLength={100}
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g. John Doe"
@@ -174,6 +182,7 @@ export function Contact() {
                     <input
                       type="email"
                       name="email"
+                      maxLength={254}
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="e.g. john@example.com"
@@ -190,6 +199,7 @@ export function Contact() {
                   <input
                     type="text"
                     name="subject"
+                    maxLength={150}
                     value={formData.subject}
                     onChange={handleChange}
                     placeholder="e.g. Software Engineering Opportunity / Discussion"
@@ -204,6 +214,7 @@ export function Contact() {
                   <textarea
                     rows={4}
                     name="message"
+                    maxLength={5000}
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Write your message here..."

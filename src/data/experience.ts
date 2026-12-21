@@ -58,13 +58,13 @@ export const experiencesData: ExperienceItem[] = [
       thumb: {
         src: "/images/ict-instructor-card.jpg",
         width: 910,
-        height: 357,
+        height: 431,
         alt: "Md Sajid Chowdhury's instructor card on the ICT Bangladesh course page",
       },
       full: {
         src: "/images/ict-course-page-full.jpg",
         width: 1280,
-        height: 7319,
+        height: 7356,
         alt: "Full ICT Bangladesh course page for AI Based Professional Software Engineering, listing Md Sajid Chowdhury as an instructor",
       },
     },
