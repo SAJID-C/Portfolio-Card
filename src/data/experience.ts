@@ -10,6 +10,7 @@ export interface ExperienceItem {
   link?: { label: string; url: string };
   image?: { src: string; alt: string };
   proof?: {
+    site: string;
     label: string;
     url: string;
     captured: string;
@@ -50,6 +51,7 @@ export const experiencesData: ExperienceItem[] = [
       "Practical software projects",
     ],
     proof: {
+      site: "ICT Bangladesh",
       label: "Listed as an instructor on ICT Bangladesh",
       url: "https://ictbangladesh.com.bd/ai-learning/ai-based-professional-software-engineering",
       captured: "21 December 2026",
@@ -85,6 +87,24 @@ export const experiencesData: ExperienceItem[] = [
     description:
       "Part of the team of engineers and developers behind Freelance.bd, a platform that helps people in Bangladesh find skilled professionals nearby and contact them directly. Freelance.bd is part of Citizen.bd.",
     focusAreas: [],
+    proof: {
+      site: "Freelance.bd",
+      label: "Listed in the Freelance.bd team",
+      url: "https://freelance.bd/en/about",
+      captured: "21 December 2026",
+      thumb: {
+        src: "/images/freelance-team-card.jpg",
+        width: 523,
+        height: 674,
+        alt: "Md Sajid Chowdhury's team member card on the Freelance.bd About page",
+      },
+      full: {
+        src: "/images/freelance-about-full.jpg",
+        width: 1280,
+        height: 3643,
+        alt: "Full Freelance.bd About page, listing Md Sajid Chowdhury in the Our team section",
+      },
+    },
     link: {
       label: "View the Freelance.bd team page",
       url: "https://freelance.bd/en/about",

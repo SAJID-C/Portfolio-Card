@@ -131,6 +131,7 @@ function BrowserBar({ url }: { url: string }) {
 }
 
 function ProofPreview({ proof, onOpen }: { proof: Proof; onOpen: () => void }) {
+  const portrait = proof.thumb.height > proof.thumb.width;
   return (
     <div className="mt-6">
       <h4 className="text-xs font-mono font-bold tracking-wider text-charcoal-500 uppercase mb-3">
@@ -139,8 +140,8 @@ function ProofPreview({ proof, onOpen }: { proof: Proof; onOpen: () => void }) {
       <button
         type="button"
         onClick={onOpen}
-        aria-label={`Open the full ICT Bangladesh page screenshot: ${proof.label}`}
-        className="group block w-full max-w-xl text-left rounded-xl overflow-hidden border border-cream-300 dark:border-dark-700 bg-white dark:bg-dark-900 shadow-soft hover:border-terracotta-400 hover:shadow-warm transition-all"
+        aria-label={`Open the full ${proof.site} page screenshot: ${proof.label}`}
+        className={`group block w-full ${portrait ? "max-w-[260px]" : "max-w-xl"} text-left rounded-xl overflow-hidden border border-cream-300 dark:border-dark-700 bg-white dark:bg-dark-900 shadow-soft hover:border-terracotta-400 hover:shadow-warm transition-all`}
       >
         <BrowserBar url={proof.url} />
         <div className="relative">
@@ -149,7 +150,7 @@ function ProofPreview({ proof, onOpen }: { proof: Proof; onOpen: () => void }) {
             alt={proof.thumb.alt}
             width={proof.thumb.width}
             height={proof.thumb.height}
-            sizes="(max-width: 640px) 100vw, 576px"
+            sizes={portrait ? "260px" : "(max-width: 640px) 100vw, 576px"}
             className="w-full h-auto"
           />
           <span className="absolute bottom-2 right-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-charcoal-900/80 text-white opacity-90 group-hover:opacity-100">
@@ -159,7 +160,7 @@ function ProofPreview({ proof, onOpen }: { proof: Proof; onOpen: () => void }) {
         </div>
       </button>
       <p className="mt-2 text-[11px] font-mono text-charcoal-500 dark:text-charcoal-400">
-        Screenshot of the live ICT Bangladesh page, captured {proof.captured}.
+        Screenshot of the live {proof.site} page, captured {proof.captured}.
       </p>
     </div>
   );
@@ -208,7 +209,7 @@ function ProofLightbox({ proof, onClose }: { proof: Proof | null; onClose: () =>
               className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-terracotta-500 hover:bg-terracotta-600 text-white transition-colors"
             >
               <ExternalLink className="w-3.5 h-3.5" />
-              View on ICT Bangladesh
+              View on {proof.site}
             </a>
             <button
               type="button"
