@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Github, Linkedin, Mail, ArrowUp } from "lucide-react";
+import { Github, Linkedin, Facebook, Mail, ArrowUp } from "lucide-react";
 import { profileData } from "@/data/profile";
 
 export function Footer() {
@@ -69,6 +69,15 @@ export function Footer() {
               className="p-2 rounded-lg text-charcoal-600 dark:text-charcoal-300 hover:text-terracotta-500 hover:bg-cream-200 dark:hover:bg-dark-800 transition-colors"
             >
               <Linkedin className="w-4 h-4" />
+            </a>
+            <a
+              href={profileData.socials.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook"
+              className="p-2 rounded-lg text-charcoal-600 dark:text-charcoal-300 hover:text-terracotta-500 hover:bg-cream-200 dark:hover:bg-dark-800 transition-colors"
+            >
+              <Facebook className="w-4 h-4" />
             </a>
             <a
               href={`mailto:${profileData.socials.email}`}

@@ -186,7 +186,7 @@ const jsonLd = {
         "Technical Education",
         "AI-Assisted Development",
       ],
-      sameAs: [profileData.socials.github, profileData.socials.linkedin],
+      sameAs: [profileData.socials.github, profileData.socials.linkedin, profileData.socials.facebook],
     },
     {
       "@type": "ProfilePage",

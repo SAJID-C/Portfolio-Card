@@ -13,6 +13,7 @@ export interface ProfileConfig {
   socials: {
     github: string;
     linkedin: string;
+    facebook: string;
     email: string;
   };
   highlights: string[];
@@ -36,6 +37,7 @@ export const profileData: ProfileConfig = {
   socials: {
     github: "https://github.com/SAJID-C",
     linkedin: "https://www.linkedin.com/in/md-sajid-chowdhury-b91790340/",
+    facebook: "https://www.facebook.com/mdsajid.chowdhury.142",
     email: "mdsajidchowdhury99@gmail.com",
   },
   highlights: [

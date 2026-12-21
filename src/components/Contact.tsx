@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Mail, Github, Linkedin, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { Mail, Github, Linkedin, Facebook, Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { profileData } from "@/data/profile";
 
 export function Contact() {
@@ -119,6 +119,23 @@ export function Contact() {
                     <div className="text-xs font-mono text-charcoal-500">LinkedIn Profile</div>
                     <div className="text-sm font-semibold text-charcoal-900 dark:text-cream-50 group-hover:text-terracotta-500 transition-colors">
                       md-sajid-chowdhury-b91790340
+                    </div>
+                  </div>
+                </a>
+
+                <a
+                  href={profileData.socials.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3.5 p-3.5 rounded-xl bg-cream-50 dark:bg-dark-800 border border-cream-200 dark:border-dark-700 hover:border-terracotta-400 transition-all group"
+                >
+                  <div className="p-2.5 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400">
+                    <Facebook className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-mono text-charcoal-500">Facebook Profile</div>
+                    <div className="text-sm font-semibold text-charcoal-900 dark:text-cream-50 group-hover:text-terracotta-500 transition-colors">
+                      mdsajid.chowdhury.142
                     </div>
                   </div>
                 </a>

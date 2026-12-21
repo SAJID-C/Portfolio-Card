@@ -2,7 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Play, Github, Linkedin, Mail, MapPin, Volume2, VolumeX } from "lucide-react";
+import { ArrowRight, Play, Github, Linkedin, Facebook, Mail, MapPin, Volume2, VolumeX } from "lucide-react";
 import { profileData } from "@/data/profile";
 
 export function Hero() {
@@ -22,10 +22,10 @@ export function Hero() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Top Hero Grid: Narrative Headline vs Portrait */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           
           {/* Left Column: Big Editorial Serif Headline */}
-          <div className="lg:col-span-7 space-y-6 sm:space-y-8">
+          <div className="lg:col-span-6 space-y-6 sm:space-y-8">
             
             {/* Small Monospace Label */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-cream-200/80 dark:bg-dark-800 border border-cream-300 dark:border-dark-700 text-xs font-mono font-semibold tracking-wider text-charcoal-700 dark:text-cream-200 uppercase">
@@ -34,7 +34,7 @@ export function Hero() {
             </div>
 
             {/* Editorial Serif Headline (Inspired by the Reference Design) */}
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-medium tracking-tight text-charcoal-900 dark:text-cream-50 leading-[1.12]">
+            <h1 className="font-serif text-5xl sm:text-6xl lg:text-[3.25rem] xl:text-[4rem] font-medium tracking-tight text-charcoal-900 dark:text-cream-50 leading-[1.12]">
               Software is built <br />
               by <span className="italic font-serif text-terracotta-500 dark:text-terracotta-400 font-normal">systems</span>, not <br />
               shortcuts.
@@ -89,6 +89,15 @@ export function Hero() {
                 <span>LinkedIn</span>
               </a>
               <a
+                href={profileData.socials.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 hover:text-terracotta-500 transition-colors"
+              >
+                <Facebook className="w-3.5 h-3.5" />
+                <span>Facebook</span>
+              </a>
+              <a
                 href={`mailto:${profileData.socials.email}`}
                 className="flex items-center gap-1.5 hover:text-terracotta-500 transition-colors"
               >
@@ -100,8 +109,8 @@ export function Hero() {
           </div>
 
           {/* Right Column: Editorial Portrait Video Card */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
-            <div className="relative w-full max-w-md lg:max-w-lg">
+          <div className="lg:col-span-6 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-md lg:max-w-xl">
               <div className="relative aspect-video w-full rounded-2xl overflow-hidden bg-cream-200 dark:bg-dark-800 border border-cream-300 dark:border-dark-700 shadow-warm">
                 <video
                   ref={videoRef}
