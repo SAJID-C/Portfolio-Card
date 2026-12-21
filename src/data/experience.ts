@@ -8,6 +8,7 @@ export interface ExperienceItem {
   description: string;
   focusAreas: string[];
   link?: { label: string; url: string };
+  image?: { src: string; alt: string };
 }
 
 export interface EducationItem {
@@ -25,6 +26,10 @@ export const experiencesData: ExperienceItem[] = [
     organization: "ICT Bangladesh",
     location: "Bangladesh",
     period: "Current Role",
+    image: {
+      src: "/images/experience-ict-bangladesh.jpg",
+      alt: "ICT Bangladesh logo and website, where Md Sajid Chowdhury works as a Software Engineer and Lecturer",
+    },
     current: true,
     description:
       "Working across software development and technical education. Driving practical software projects, architecting backend services and databases, while delivering structured instruction in programming and modern engineering workflows.",
@@ -48,6 +53,10 @@ export const experiencesData: ExperienceItem[] = [
     organization: "Freelance.bd",
     location: "Bangladesh",
     period: "Current Team",
+    image: {
+      src: "/images/experience-freelance-bd.jpg",
+      alt: "Freelance.bd logo and website, built by a team that includes Md Sajid Chowdhury",
+    },
     current: true,
     description:
       "Part of the team of engineers and developers behind Freelance.bd, a platform that helps people in Bangladesh find skilled professionals nearby and contact them directly. Freelance.bd is part of Citizen.bd.",

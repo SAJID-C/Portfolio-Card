@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { Building2, MapPin, CheckCircle2, ExternalLink } from "lucide-react";
 import { experiencesData } from "@/data/experience";
 
@@ -27,8 +28,20 @@ export function Experience() {
           {experiencesData.map((item) => (
             <div
               key={item.id}
-              className="relative rounded-2xl p-6 sm:p-8 bg-white dark:bg-dark-850 border border-cream-300 dark:border-dark-700 shadow-soft transition-all hover:border-terracotta-400"
+              className="relative overflow-hidden rounded-2xl p-6 sm:p-8 bg-white dark:bg-dark-850 border border-cream-300 dark:border-dark-700 shadow-soft transition-all hover:border-terracotta-400"
             >
+              {item.image && (
+                <div className="relative -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 h-44 sm:h-60 border-b border-cream-300 dark:border-dark-700 bg-cream-200 dark:bg-dark-800">
+                  <Image
+                    src={item.image.src}
+                    alt={item.image.alt}
+                    fill
+                    sizes="(max-width: 896px) 100vw, 896px"
+                    className="object-cover"
+                  />
+                </div>
+              )}
+
               <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                 <div>
                   <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-semibold bg-terracotta-50 dark:bg-terracotta-900/30 text-terracotta-600 dark:text-terracotta-300 border border-terracotta-200 dark:border-terracotta-800 mb-2">
