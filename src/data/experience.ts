@@ -9,6 +9,13 @@ export interface ExperienceItem {
   focusAreas: string[];
   link?: { label: string; url: string };
   image?: { src: string; alt: string };
+  proof?: {
+    label: string;
+    url: string;
+    captured: string;
+    thumb: { src: string; width: number; height: number; alt: string };
+    full: { src: string; width: number; height: number; alt: string };
+  };
 }
 
 export interface EducationItem {
@@ -42,6 +49,23 @@ export const experiencesData: ExperienceItem[] = [
       "API development",
       "Practical software projects",
     ],
+    proof: {
+      label: "Listed as an instructor on ICT Bangladesh",
+      url: "https://ictbangladesh.com.bd/ai-learning/ai-based-professional-software-engineering",
+      captured: "21 December 2026",
+      thumb: {
+        src: "/images/ict-instructor-card.jpg",
+        width: 910,
+        height: 357,
+        alt: "Md Sajid Chowdhury's instructor card on the ICT Bangladesh course page",
+      },
+      full: {
+        src: "/images/ict-course-page-full.jpg",
+        width: 1280,
+        height: 7319,
+        alt: "Full ICT Bangladesh course page for AI Based Professional Software Engineering, listing Md Sajid Chowdhury as an instructor",
+      },
+    },
     link: {
       label: "View instructor profile on ICT Bangladesh",
       url: "https://ictbangladesh.com.bd/ai-learning/ai-based-professional-software-engineering",

@@ -1,11 +1,15 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Building2, MapPin, CheckCircle2, ExternalLink } from "lucide-react";
-import { experiencesData } from "@/data/experience";
+import { Building2, MapPin, CheckCircle2, ExternalLink, X, Maximize2 } from "lucide-react";
+import { experiencesData, ExperienceItem } from "@/data/experience";
+
+type Proof = NonNullable<ExperienceItem["proof"]>;
 
 export function Experience() {
+  const [openProof, setOpenProof] = useState<Proof | null>(null);
+
   return (
     <section id="experience" className="py-20 sm:py-28 border-t border-cream-300/80 dark:border-dark-700/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -86,6 +90,10 @@ export function Experience() {
               </div>
               )}
 
+              {item.proof && (
+                <ProofPreview proof={item.proof} onOpen={() => setOpenProof(item.proof!)} />
+              )}
+
               {item.link && (
                 <a
                   href={item.link.url}
@@ -102,6 +110,128 @@ export function Experience() {
         </div>
 
       </div>
+      <ProofLightbox proof={openProof} onClose={() => setOpenProof(null)} />
     </section>
+  );
+}
+
+function BrowserBar({ url }: { url: string }) {
+  return (
+    <div className="flex items-center gap-2 px-3 py-2 bg-cream-100 dark:bg-dark-800 border-b border-cream-300 dark:border-dark-700">
+      <span className="flex gap-1.5 flex-none" aria-hidden="true">
+        <span className="w-2.5 h-2.5 rounded-full bg-terracotta-500" />
+        <span className="w-2.5 h-2.5 rounded-full bg-cream-300 dark:bg-dark-700" />
+        <span className="w-2.5 h-2.5 rounded-full bg-cream-300 dark:bg-dark-700" />
+      </span>
+      <span className="min-w-0 flex-1 truncate text-[11px] font-mono text-charcoal-600 dark:text-charcoal-300 bg-white dark:bg-dark-900 border border-cream-200 dark:border-dark-700 rounded-md px-2.5 py-1">
+        {url}
+      </span>
+    </div>
+  );
+}
+
+function ProofPreview({ proof, onOpen }: { proof: Proof; onOpen: () => void }) {
+  return (
+    <div className="mt-6">
+      <h4 className="text-xs font-mono font-bold tracking-wider text-charcoal-500 uppercase mb-3">
+        {proof.label}
+      </h4>
+      <button
+        type="button"
+        onClick={onOpen}
+        aria-label={`Open the full ICT Bangladesh page screenshot: ${proof.label}`}
+        className="group block w-full max-w-xl text-left rounded-xl overflow-hidden border border-cream-300 dark:border-dark-700 bg-white dark:bg-dark-900 shadow-soft hover:border-terracotta-400 hover:shadow-warm transition-all"
+      >
+        <BrowserBar url={proof.url} />
+        <div className="relative">
+          <Image
+            src={proof.thumb.src}
+            alt={proof.thumb.alt}
+            width={proof.thumb.width}
+            height={proof.thumb.height}
+            sizes="(max-width: 640px) 100vw, 576px"
+            className="w-full h-auto"
+          />
+          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-semibold bg-charcoal-900/80 text-white opacity-90 group-hover:opacity-100">
+            <Maximize2 className="w-3.5 h-3.5" />
+            View full page
+          </span>
+        </div>
+      </button>
+      <p className="mt-2 text-[11px] font-mono text-charcoal-500 dark:text-charcoal-400">
+        Screenshot of the live ICT Bangladesh page, captured {proof.captured}.
+      </p>
+    </div>
+  );
+}
+
+function ProofLightbox({ proof, onClose }: { proof: Proof | null; onClose: () => void }) {
+  useEffect(() => {
+    if (!proof) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "unset";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [proof, onClose]);
+
+  if (!proof) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-charcoal-950/75 backdrop-blur-sm"
+      onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={proof.label}
+    >
+      <div
+        className="w-full max-w-5xl max-h-[92vh] flex flex-col rounded-2xl overflow-hidden bg-cream-50 dark:bg-dark-900 border border-cream-300 dark:border-dark-700 shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex flex-wrap items-center gap-3 justify-between px-4 sm:px-5 py-3 border-b border-cream-300 dark:border-dark-700">
+          <div className="min-w-0">
+            <p className="font-serif text-lg font-medium text-charcoal-900 dark:text-cream-50">{proof.label}</p>
+            <p className="text-[11px] font-mono text-charcoal-500 dark:text-charcoal-400">
+              Screenshot of the live page, captured {proof.captured}
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <a
+              href={proof.url}
+              target="_blank"
+              rel="noopener"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-lg bg-terracotta-500 hover:bg-terracotta-600 text-white transition-colors"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              View on ICT Bangladesh
+            </a>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close"
+              className="p-2 rounded-lg text-charcoal-500 hover:text-charcoal-900 dark:hover:text-cream-50 hover:bg-cream-200 dark:hover:bg-dark-800 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+        </div>
+        <BrowserBar url={proof.url} />
+        <div className="overflow-y-auto bg-white">
+          <Image
+            src={proof.full.src}
+            alt={proof.full.alt}
+            width={proof.full.width}
+            height={proof.full.height}
+            sizes="(max-width: 1024px) 100vw, 1024px"
+            className="w-full h-auto"
+          />
+        </div>
+      </div>
+    </div>
   );
 }
