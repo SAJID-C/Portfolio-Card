@@ -14,7 +14,7 @@ export function ProfileCard() {
         <div className="relative w-36 h-36 sm:w-44 sm:h-44 mx-auto rounded-2xl overflow-hidden border-2 border-neutral-200 dark:border-white/10 bg-neutral-200 dark:bg-dark-800 shadow-md">
           <Image
             src={profileData.avatar}
-            alt={profileData.name}
+            alt="Md Sajid Chowdhury, Software Engineer and Lecturer at ICT Bangladesh"
             fill
             sizes="(max-width: 768px) 176px, 176px"
             className="object-cover object-top"

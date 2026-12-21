@@ -5,6 +5,9 @@ import { profileData } from "@/data/profile";
 
 const SITE_URL = "https://mdsajidchowdhury.com";
 const SITE_TITLE = "Md Sajid Chowdhury | Software Engineer & Lecturer";
+const OG_IMAGE = "/images/og-md-sajid-chowdhury.jpg";
+const ICT_URL = "https://ictbangladesh.com.bd";
+const ICT_PROFILE_URL = "https://ictbangladesh.com.bd/ai-learning/ai-based-professional-software-engineering";
 const SITE_DESCRIPTION =
   "Md Sajid Chowdhury is a Software Engineer and Lecturer in Bangladesh. He builds backend systems, REST APIs and databases with C#, Python, ASP.NET Core, FastAPI and PostgreSQL, and teaches practical software engineering.";
 
@@ -41,6 +44,8 @@ export const metadata: Metadata = {
     "Software Engineer Bangladesh",
     "Lecturer",
     "Lecturer ICT Bangladesh",
+    "Md Sajid Chowdhury ICT Bangladesh",
+    "Course Instructor ICT Bangladesh",
     "ICT Bangladesh",
     "Backend Developer",
     "C#",
@@ -70,10 +75,16 @@ export const metadata: Metadata = {
     username: "SAJID-C",
     images: [
       {
+        url: OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: "Md Sajid Chowdhury, Software Engineer and Lecturer at ICT Bangladesh",
+      },
+      {
         url: profileData.avatar,
         width: 1200,
         height: 1600,
-        alt: "Md Sajid Chowdhury - Software Engineer & Lecturer",
+        alt: "Md Sajid Chowdhury, Software Engineer and Lecturer at ICT Bangladesh",
       },
     ],
   },
@@ -81,7 +92,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: [profileData.avatar],
+    images: [{ url: OG_IMAGE, alt: "Md Sajid Chowdhury, Software Engineer and Lecturer at ICT Bangladesh" }],
   },
   robots: {
     index: true,
@@ -119,10 +130,11 @@ const jsonLd = {
         url: `${SITE_URL}${profileData.avatar}`,
         width: 1200,
         height: 1600,
+        caption: "Md Sajid Chowdhury, Software Engineer and Lecturer at ICT Bangladesh",
       },
-      jobTitle: profileData.role,
+      jobTitle: ["Software Engineer", "Lecturer", "Course Instructor"],
       description:
-        "Md Sajid Chowdhury is a Software Engineer and Lecturer in Bangladesh. He works on software development, backend systems, databases, REST APIs and AI-assisted engineering, and teaches practical software engineering at ICT Bangladesh. He is also a member of the Freelance.bd team.",
+        "Md Sajid Chowdhury is a Software Engineer and Lecturer in Bangladesh. He works on software development, backend systems, databases, REST APIs and AI-assisted engineering, and teaches practical software engineering as a Course Instructor at ICT Bangladesh, covering C#, Python, C++, database management, API development and networking. He is also a member of the Freelance.bd team.",
       email: `mailto:${profileData.socials.email}`,
       address: {
         "@type": "PostalAddress",
@@ -130,18 +142,29 @@ const jsonLd = {
       },
       worksFor: {
         "@type": "Organization",
+        "@id": `${ICT_URL}/#organization`,
         name: "ICT Bangladesh",
+        url: ICT_URL,
+        logo: `${ICT_URL}/ict-logo.png`,
+        sameAs: ["https://www.linkedin.com/company/ict-bangladesh/", "https://www.facebook.com/ICTBangladeshi/"],
       },
       memberOf: {
         "@type": "Organization",
         name: "Freelance.bd",
         url: "https://freelance.bd/",
       },
-      subjectOf: {
-        "@type": "AboutPage",
-        name: "About Freelance.bd",
-        url: "https://freelance.bd/en/about",
-      },
+      subjectOf: [
+        {
+          "@type": "WebPage",
+          name: "AI Based Professional Software Engineering, instructors | ICT Bangladesh",
+          url: ICT_PROFILE_URL,
+        },
+        {
+          "@type": "AboutPage",
+          name: "About Freelance.bd",
+          url: "https://freelance.bd/en/about",
+        },
+      ],
       knowsAbout: [
         "Software Engineering",
         "Backend Development",
@@ -150,6 +173,9 @@ const jsonLd = {
         "C#",
         "ASP.NET Core",
         "Python",
+        "C++",
+        "Database Management",
+        "Networking",
         "FastAPI",
         "PostgreSQL",
         "Technical Education",

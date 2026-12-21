@@ -37,6 +37,10 @@ export const experiencesData: ExperienceItem[] = [
       "API development",
       "Practical software projects",
     ],
+    link: {
+      label: "View instructor profile on ICT Bangladesh",
+      url: "https://ictbangladesh.com.bd/ai-learning/ai-based-professional-software-engineering",
+    },
   },
   {
     id: "freelance-bd",

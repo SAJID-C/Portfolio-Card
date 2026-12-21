@@ -21,7 +21,7 @@ export function Footer() {
               Md Sajid Chowdhury<span className="text-terracotta-500">.</span>
             </h3>
             <p className="text-xs text-charcoal-500 dark:text-charcoal-400 font-mono">
-              Software Engineer &amp; Lecturer &bull; ICT Bangladesh
+              Software Engineer &amp; Lecturer &bull; <a href="https://ictbangladesh.com.bd" target="_blank" rel="noopener" className="hover:underline underline-offset-2">ICT Bangladesh</a>
             </p>
           </div>
 

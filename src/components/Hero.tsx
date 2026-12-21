@@ -21,7 +21,7 @@ export function Hero() {
             {/* Small Monospace Label */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-cream-200/80 dark:bg-dark-800 border border-cream-300 dark:border-dark-700 text-xs font-mono font-semibold tracking-wider text-charcoal-700 dark:text-cream-200 uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-terracotta-500" />
-              <span>Software Engineer &bull; Lecturer &bull; ICT Bangladesh</span>
+              <span>Software Engineer &bull; Lecturer &bull; <a href="https://ictbangladesh.com.bd" target="_blank" rel="noopener" className="hover:underline underline-offset-2">ICT Bangladesh</a></span>
             </div>
 
             {/* Editorial Serif Headline (Inspired by the Reference Design) */}
@@ -96,7 +96,7 @@ export function Hero() {
               <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-cream-200 dark:bg-dark-800 border border-cream-300 dark:border-dark-700 shadow-warm">
                 <Image
                   src={profileData.avatar}
-                  alt={profileData.name}
+                  alt="Md Sajid Chowdhury, Software Engineer and Lecturer at ICT Bangladesh"
                   fill
                   priority
                   sizes="(max-width: 768px) 100vw, 420px"
@@ -163,7 +163,7 @@ export function Hero() {
           </div>
 
           <p className="text-xs font-mono text-charcoal-500 dark:text-charcoal-400 mt-8">
-            As of 2026 &bull; Active in software development and technical lecturing at ICT Bangladesh.
+            As of 2026 &bull; Active in software development and technical lecturing at <a href="https://ictbangladesh.com.bd" target="_blank" rel="noopener" className="hover:underline underline-offset-2">ICT Bangladesh</a>.
           </p>
         </div>
 
