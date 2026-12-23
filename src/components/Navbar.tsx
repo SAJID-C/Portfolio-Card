@@ -5,6 +5,25 @@ import Link from "next/link";
 import { Sun, Moon, Menu, X, ArrowUpRight } from "lucide-react";
 import { profileData } from "@/data/profile";
 
+const THEME_KEY = "sajid-portfolio-theme";
+
+// Storage can be blocked (private mode, in-app browsers); the site must still work.
+function readTheme(): string | null {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function saveTheme(theme: "light" | "dark") {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // The theme just will not be remembered.
+  }
+}
+
 export function Navbar() {
   const [mounted, setMounted] = useState(false);
   const [isDark, setIsDark] = useState(false);
@@ -12,7 +31,7 @@ export function Navbar() {
 
   useEffect(() => {
     setMounted(true);
-    const savedTheme = localStorage.getItem("sajid-portfolio-theme");
+    const savedTheme = readTheme();
     if (savedTheme === "dark") {
       setIsDark(true);
       document.documentElement.classList.add("dark");
@@ -25,11 +44,11 @@ export function Navbar() {
   const toggleTheme = () => {
     if (isDark) {
       document.documentElement.classList.remove("dark");
-      localStorage.setItem("sajid-portfolio-theme", "light");
+      saveTheme("light");
       setIsDark(false);
     } else {
       document.documentElement.classList.add("dark");
-      localStorage.setItem("sajid-portfolio-theme", "dark");
+      saveTheme("dark");
       setIsDark(true);
     }
   };

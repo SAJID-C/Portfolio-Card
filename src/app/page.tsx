@@ -14,6 +14,9 @@ import { Statement } from "@/components/Statement";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
+// Cache the page for a minute only (the default is a year), so no one keeps an old copy after a deploy.
+export const revalidate = 60;
+
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
