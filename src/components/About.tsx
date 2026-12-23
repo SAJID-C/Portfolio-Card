@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { CheckCircle2 } from "lucide-react";
 import { profileData } from "@/data/profile";
 
@@ -35,29 +36,43 @@ export function About() {
             <p className="text-sm sm:text-base">
               My engineering approach prioritizes clean code, rigorous architectural foundations, and pragmatic problem-solving. As an educator at ICT Bangladesh, I bridge the gap between academic computer science theory and production-grade engineering workflows.
             </p>
-          </div>
 
-          {/* Right Column: Professional Highlights */}
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl p-6 sm:p-8 bg-white dark:bg-dark-850 border border-cream-300 dark:border-dark-700 shadow-soft">
-              <h3 className="text-xs font-mono font-bold tracking-wider text-charcoal-500 uppercase mb-5">
+            <div className="pt-2">
+              <h3 className="text-xs font-mono font-bold tracking-wider text-charcoal-500 uppercase mb-3">
                 Core Competencies &amp; Focus
               </h3>
-
-              <div className="space-y-3">
-                {profileData.highlights.map((highlight, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-3 p-3 rounded-xl bg-cream-50 dark:bg-dark-800 border border-cream-200 dark:border-dark-700 hover:border-terracotta-300 dark:hover:border-terracotta-700 transition-colors"
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {profileData.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="flex items-center gap-3 px-3.5 py-3 rounded-xl bg-white dark:bg-dark-850 border border-cream-300 dark:border-dark-700 hover:border-terracotta-300 dark:hover:border-terracotta-700 transition-colors"
                   >
                     <CheckCircle2 className="w-4 h-4 text-terracotta-500 flex-shrink-0" />
-                    <span className="text-sm font-semibold text-charcoal-800 dark:text-cream-100">
-                      {highlight}
-                    </span>
-                  </div>
+                    <span className="text-sm font-semibold text-charcoal-800 dark:text-cream-100">{highlight}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
+          </div>
+
+          {/* Right Column: Photo */}
+          <div className="lg:col-span-5">
+            <figure className="overflow-hidden rounded-2xl bg-white dark:bg-dark-850 border border-cream-300 dark:border-dark-700 shadow-soft">
+              <Image
+                src="/images/md-sajid-chowdhury-bitpa-conference-2026.jpg"
+                alt="Md Sajid Chowdhury, Software Engineer and Lecturer, at BITPA Conference 2026"
+                width={1400}
+                height={1300}
+                sizes="(max-width: 1024px) 100vw, 488px"
+                className="w-full h-auto"
+              />
+              <figcaption className="px-5 py-3 border-t border-cream-300 dark:border-dark-700">
+                <span className="block font-serif text-lg font-medium text-charcoal-900 dark:text-cream-50">{profileData.name}</span>
+                <span className="block text-xs font-mono text-charcoal-600 dark:text-charcoal-400 mt-0.5">
+                  {profileData.role} &bull; BITPA Conference 2026
+                </span>
+              </figcaption>
+            </figure>
           </div>
 
         </div>

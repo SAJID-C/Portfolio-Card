@@ -125,13 +125,22 @@ const jsonLd = {
       name: profileData.name,
       alternateName: ["Sajid Chowdhury", "Md. Sajid Chowdhury"],
       url: `${SITE_URL}/`,
-      image: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}${profileData.avatar}`,
-        width: 1200,
-        height: 1600,
-        caption: "Md Sajid Chowdhury, Software Engineer and Lecturer at ICT Bangladesh",
-      },
+      image: [
+        {
+          "@type": "ImageObject",
+          url: `${SITE_URL}${profileData.avatar}`,
+          width: 1200,
+          height: 1600,
+          caption: "Md Sajid Chowdhury, Software Engineer and Lecturer at ICT Bangladesh",
+        },
+        {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/images/md-sajid-chowdhury-bitpa-conference-2026.jpg`,
+          width: 1400,
+          height: 1300,
+          caption: "Md Sajid Chowdhury at BITPA Conference 2026",
+        },
+      ],
       jobTitle: ["Software Engineer", "Lecturer", "Course Instructor"],
       description:
         "Md Sajid Chowdhury is a Software Engineer and Lecturer in Bangladesh. He works on software development, backend systems, databases, REST APIs and AI-assisted engineering, and teaches practical software engineering as a Course Instructor at ICT Bangladesh, covering C#, Python, C++, database management, API development and networking. He is also the founder of AROGGONIKETON TECHNOLOGIES and a member of the Freelance.bd team.",
