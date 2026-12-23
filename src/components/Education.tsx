@@ -20,7 +20,7 @@ export function Education() {
         </div>
 
         {/* Education Card */}
-        <div className="max-w-4xl">
+        <div>
           {educationData.map((edu) => (
             <div
               key={edu.id}

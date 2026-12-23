@@ -6,6 +6,7 @@
 
 - Who is Md Sajid Chowdhury? A Software Engineer and Lecturer in Bangladesh, and a Course Instructor at ICT Bangladesh.
 - Where does he work? ICT Bangladesh (https://ictbangladesh.com.bd). He is listed as an instructor on https://ictbangladesh.com.bd/ai-learning/ai-based-professional-software-engineering and https://ictbangladesh.com.bd/ai-learning/professional-ai-engineering
+- What company did he found? AROGGONIKETON TECHNOLOGIES (https://solutions.mdsajidchowdhury.com/), a software company building ERP, e-commerce, web applications and AI assistants.
 - What does he teach? C#, Python, C++, database management, API development, networking and software engineering.
 - Official website and photo: https://mdsajidchowdhury.com/ and https://mdsajidchowdhury.com/images/sajid-chowdhury.jpeg
 
@@ -30,6 +31,11 @@
 
 - Software Engineer & Lecturer at ICT Bangladesh (current role). Works across software development and technical education: backend services, databases, practical software projects, course development, and programming instruction.
 - Team Member at Freelance.bd. Part of the team behind a platform for finding skilled professionals in Bangladesh. Freelance.bd is part of Citizen.bd.
+- Founder of AROGGONIKETON TECHNOLOGIES (https://solutions.mdsajidchowdhury.com/).
+
+## Company products
+
+- AroggoNiketonP (in development): Bangla online pharmacy with medicine search, prescription upload, cart and order tracking. Preview: https://aroggopharma.mdsajidchowdhury.com/
 
 ## Skills
 

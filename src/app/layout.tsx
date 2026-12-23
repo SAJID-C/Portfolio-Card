@@ -134,7 +134,7 @@ const jsonLd = {
       },
       jobTitle: ["Software Engineer", "Lecturer", "Course Instructor"],
       description:
-        "Md Sajid Chowdhury is a Software Engineer and Lecturer in Bangladesh. He works on software development, backend systems, databases, REST APIs and AI-assisted engineering, and teaches practical software engineering as a Course Instructor at ICT Bangladesh, covering C#, Python, C++, database management, API development and networking. He is also a member of the Freelance.bd team.",
+        "Md Sajid Chowdhury is a Software Engineer and Lecturer in Bangladesh. He works on software development, backend systems, databases, REST APIs and AI-assisted engineering, and teaches practical software engineering as a Course Instructor at ICT Bangladesh, covering C#, Python, C++, database management, API development and networking. He is also the founder of AROGGONIKETON TECHNOLOGIES and a member of the Freelance.bd team.",
       email: `mailto:${profileData.socials.email}`,
       address: {
         "@type": "PostalAddress",
@@ -187,6 +187,14 @@ const jsonLd = {
         "AI-Assisted Development",
       ],
       sameAs: [profileData.socials.github, profileData.socials.linkedin, profileData.socials.facebook],
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://solutions.mdsajidchowdhury.com/#organization",
+      name: "AROGGONIKETON TECHNOLOGIES",
+      url: "https://solutions.mdsajidchowdhury.com/",
+      description: "Software company building ERP, e-commerce, web applications and AI assistants.",
+      founder: { "@id": `${SITE_URL}/#person` },
     },
     {
       "@type": "ProfilePage",

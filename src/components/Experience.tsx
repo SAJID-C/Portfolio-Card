@@ -28,19 +28,19 @@ export function Experience() {
         </div>
 
         {/* Experience Timeline Cards */}
-        <div className="space-y-8 max-w-4xl">
+        <div className="space-y-8">
           {experiencesData.map((item) => (
             <div
               key={item.id}
               className="relative overflow-hidden rounded-2xl p-6 sm:p-8 bg-white dark:bg-dark-850 border border-cream-300 dark:border-dark-700 shadow-soft transition-all hover:border-terracotta-400"
             >
               {item.image && (
-                <div className="relative -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 h-44 sm:h-60 border-b border-cream-300 dark:border-dark-700 bg-cream-200 dark:bg-dark-800">
+                <div className="relative -mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 h-44 sm:h-60 lg:h-80 border-b border-cream-300 dark:border-dark-700 bg-cream-200 dark:bg-dark-800">
                   <Image
                     src={item.image.src}
                     alt={item.image.alt}
                     fill
-                    sizes="(max-width: 896px) 100vw, 896px"
+                    sizes="(max-width: 1280px) 100vw, 1216px"
                     className="object-cover"
                   />
                 </div>
@@ -67,7 +67,7 @@ export function Experience() {
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base text-charcoal-700 dark:text-charcoal-300 leading-relaxed">
+              <p className="max-w-4xl text-sm sm:text-base text-charcoal-700 dark:text-charcoal-300 leading-relaxed">
                 {item.description}
               </p>
 

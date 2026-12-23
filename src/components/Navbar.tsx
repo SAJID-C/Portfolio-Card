@@ -38,6 +38,7 @@ export function Navbar() {
     { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
     { name: "Experience", href: "#experience" },
+    { name: "Company", href: "#company" },
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
     { name: "Teaching", href: "#teaching" },
@@ -54,14 +55,14 @@ export function Navbar() {
             href="#home"
             className="flex items-baseline gap-1 group focus:outline-none"
           >
-            <span className="font-serif text-2xl font-bold tracking-tight text-charcoal-900 dark:text-cream-50 group-hover:text-terracotta-500 transition-colors">
+            <span className="whitespace-nowrap font-serif text-2xl font-bold tracking-tight text-charcoal-900 dark:text-cream-50 group-hover:text-terracotta-500 transition-colors">
               Md Sajid Chowdhury
             </span>
             <span className="text-terracotta-500 font-bold text-2xl">.</span>
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-3 min-[1150px]:gap-8">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -101,7 +102,7 @@ export function Navbar() {
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Toggle Mobile Menu"
-              className="md:hidden p-2 rounded-lg text-charcoal-700 dark:text-cream-50 hover:bg-cream-200 dark:hover:bg-dark-800 transition-colors"
+              className="lg:hidden p-2 rounded-lg text-charcoal-700 dark:text-cream-50 hover:bg-cream-200 dark:hover:bg-dark-800 transition-colors"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -111,7 +112,7 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-cream-300 dark:border-dark-700 bg-cream-50 dark:bg-dark-950 px-4 pt-3 pb-6 space-y-3 transition-all animate-in fade-in slide-in-from-top-2">
+        <div className="lg:hidden border-b border-cream-300 dark:border-dark-700 bg-cream-50 dark:bg-dark-950 px-4 pt-3 pb-6 space-y-3 transition-all animate-in fade-in slide-in-from-top-2">
           {navLinks.map((link) => (
             <Link
               key={link.name}
