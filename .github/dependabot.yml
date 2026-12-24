@@ -9,3 +9,7 @@ updates:
     groups:
       minor-and-patch:
         update-types: ["minor", "patch"]
+    # Major upgrades (React 19, Tailwind 4 and so on) can break the site; do them by hand.
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

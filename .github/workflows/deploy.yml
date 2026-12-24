@@ -1,0 +1,39 @@
+# Every push and pull request is built. A push to main is also deployed to mdsajidchowdhury.com.
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20 # same major version as the server
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy to cPanel
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
+        run: |
+          if [ -z "$CPANEL_API_TOKEN" ]; then
+            echo "::notice::CPANEL_API_TOKEN is not set yet, so nothing was deployed."
+            exit 0
+          fi
+          python3 deploy/deploy.py
